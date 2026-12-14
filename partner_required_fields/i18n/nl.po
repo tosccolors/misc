@@ -1,0 +1,269 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* partner_required_fields
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 00:00+0000\n"
+"PO-Revision-Date: 2026-12-14 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: partner_required_fields
+#. odoo-python
+#: code:addons/partner_required_fields/models/partner_required_field.py:0
+#, python-format
+msgid "%(partner)s: the field \"%(field)s\" is required for %(type)s contacts."
+msgstr "%(partner)s: het veld \"%(field)s\" is verplicht voor contacten van het type %(type)s."
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__active
+msgid "Active"
+msgstr "Actief"
+
+#. module: partner_required_fields
+#: model_terms:ir.actions.act_window,help:partner_required_fields.action_partner_required_field_company
+msgid "Add a field that is required for companies"
+msgstr "Voeg een veld toe dat verplicht is voor bedrijven"
+
+#. module: partner_required_fields
+#: model_terms:ir.actions.act_window,help:partner_required_fields.action_partner_required_field_person
+msgid "Add a field that is required for individuals"
+msgstr "Voeg een veld toe dat verplicht is voor individuen"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__include_child_contacts
+msgid "Also for Child Contacts"
+msgstr "Ook voor onderliggende contacten"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__applies_to
+msgid "Applies To"
+msgstr "Van toepassing op"
+
+#. module: partner_required_fields
+#: model_terms:ir.ui.view,arch_db:partner_required_fields.partner_required_field_view_search
+msgid "Archived"
+msgstr "Gearchiveerd"
+
+#. module: partner_required_fields
+#: model:res.groups,name:partner_required_fields.group_partner_required_bypass
+msgid "Bypass Partner Required Fields"
+msgstr "Verplichte contactvelden omzeilen"
+
+#. module: partner_required_fields
+#: model:res.groups,comment:partner_required_fields.group_partner_required_manager
+msgid "Can configure which contact fields are required."
+msgstr "Kan instellen welke contactvelden verplicht zijn."
+
+#. module: partner_required_fields
+#: model:ir.model.fields.selection,name:partner_required_fields.selection__partner_required_field__applies_to__company
+msgid "Company"
+msgstr "Bedrijf"
+
+#. module: partner_required_fields
+#: model_terms:ir.ui.view,arch_db:partner_required_fields.partner_required_field_view_search
+msgid "Companies"
+msgstr "Bedrijven"
+
+#. module: partner_required_fields
+#: model_terms:ir.ui.view,arch_db:partner_required_fields.partner_required_field_view_search
+msgid "Contact Type"
+msgstr "Contacttype"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__create_uid
+msgid "Created by"
+msgstr "Aangemaakt door"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__create_date
+msgid "Created on"
+msgstr "Aangemaakt op"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__display_name
+msgid "Display Name"
+msgstr "Schermnaam"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__enforce_server_side
+msgid "Enforce Everywhere"
+msgstr "Overal afdwingen"
+
+#. module: partner_required_fields
+#: model_terms:ir.ui.view,arch_db:partner_required_fields.partner_required_field_view_search
+msgid "Enforced Everywhere"
+msgstr "Overal afgedwongen"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__message
+msgid "Error Message"
+msgstr "Foutmelding"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__field_id
+msgid "Field"
+msgstr "Veld"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__field_type
+msgid "Field Type"
+msgstr "Veldtype"
+
+#. module: partner_required_fields
+#: model_terms:ir.actions.act_window,help:partner_required_fields.action_partner_required_field_company
+msgid "Fields listed here must be filled in on contacts of type \"Company\"."
+msgstr "Velden in deze lijst moeten worden ingevuld bij contacten van het type \"Bedrijf\"."
+
+#. module: partner_required_fields
+#: model_terms:ir.actions.act_window,help:partner_required_fields.action_partner_required_field_person
+msgid "Fields listed here must be filled in on contacts of type \"Individual\"."
+msgstr "Velden in deze lijst moeten worden ingevuld bij contacten van het type \"Individu\"."
+
+#. module: partner_required_fields
+#: model_terms:ir.ui.view,arch_db:partner_required_fields.partner_required_field_view_search
+msgid "Group By"
+msgstr "Groeperen op"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__id
+msgid "ID"
+msgstr "ID"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,help:partner_required_fields.field_partner_required_field__enforce_server_side
+msgid ""
+"By default the field is only required in the contact form. If set, it is "
+"also checked on every save: imports, API, website, portal and other "
+"modules. Users in the group 'Bypass Partner Required Fields' are exempt."
+msgstr ""
+"Standaard is het veld alleen verplicht in het contactformulier. Indien "
+"aangevinkt wordt het bij elke opslag gecontroleerd: imports, API, website, "
+"portaal en andere modules. Gebruikers in de groep 'Verplichte contactvelden "
+"omzeilen' zijn uitgezonderd."
+
+#. module: partner_required_fields
+#: model:ir.model.fields,help:partner_required_fields.field_partner_required_field__include_child_contacts
+msgid ""
+"If set, the field is also required for contacts and addresses linked to a "
+"parent company (invoice/delivery addresses, employees). By default only "
+"main contacts are checked."
+msgstr ""
+"Indien aangevinkt is het veld ook verplicht voor contacten en adressen die "
+"onder een bedrijf vallen (factuur-/afleveradressen, medewerkers). Standaard "
+"worden alleen hoofdcontacten gecontroleerd."
+
+#. module: partner_required_fields
+#: model:ir.model.fields.selection,name:partner_required_fields.selection__partner_required_field__applies_to__person
+msgid "Individual"
+msgstr "Individu"
+
+#. module: partner_required_fields
+#: model_terms:ir.ui.view,arch_db:partner_required_fields.partner_required_field_view_search
+msgid "Individuals"
+msgstr "Individuen"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field____last_update
+msgid "Last Modified on"
+msgstr "Laatst gewijzigd op"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__write_uid
+msgid "Last Updated by"
+msgstr "Laatst bijgewerkt door"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__write_date
+msgid "Last Updated on"
+msgstr "Laatst bijgewerkt op"
+
+#. module: partner_required_fields
+#. odoo-python
+#: code:addons/partner_required_fields/models/partner_required_field.py:0
+#, python-format
+msgid "New contact"
+msgstr "Nieuw contact"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__on_form_view
+msgid "On Form"
+msgstr "Op formulier"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,help:partner_required_fields.field_partner_required_field__message
+msgid "Optional message shown when the field is missing (server-side check only)."
+msgstr "Optionele melding die getoond wordt als het veld ontbreekt (alleen bij de controle bij opslaan)."
+
+#. module: partner_required_fields
+#: model:ir.model,name:partner_required_fields.model_partner_required_field
+msgid "Partner Required Field Rule"
+msgstr "Regel verplicht contactveld"
+
+#. module: partner_required_fields
+#: model:res.groups,name:partner_required_fields.group_partner_required_manager
+msgid "Partner Required Fields Manager"
+msgstr "Beheerder verplichte contactvelden"
+
+#. module: partner_required_fields
+#: model:ir.ui.menu,name:partner_required_fields.menu_partner_required_fields
+msgid "Required Fields"
+msgstr "Verplichte velden"
+
+#. module: partner_required_fields
+#: model:ir.actions.act_window,name:partner_required_fields.action_partner_required_field_company
+#: model:ir.ui.menu,name:partner_required_fields.menu_partner_required_field_company
+msgid "Required Fields: Companies"
+msgstr "Verplichte velden: Bedrijven"
+
+#. module: partner_required_fields
+#: model:ir.actions.act_window,name:partner_required_fields.action_partner_required_field_person
+#: model:ir.ui.menu,name:partner_required_fields.menu_partner_required_field_person
+msgid "Required Fields: Individuals"
+msgstr "Verplichte velden: Individuen"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__sequence
+msgid "Sequence"
+msgstr "Volgorde"
+
+#. module: partner_required_fields
+#: model:ir.model.fields,field_description:partner_required_fields.field_partner_required_field__field_name
+msgid "Technical Name"
+msgstr "Technische naam"
+
+#. module: partner_required_fields
+#: model:ir.model.constraint,message:partner_required_fields.constraint_partner_required_field_field_applies_to_uniq
+msgid "There is already a rule for this field and contact type."
+msgstr "Er bestaat al een regel voor dit veld en dit contacttype."
+
+#. module: partner_required_fields
+#: model:ir.model.fields,help:partner_required_fields.field_partner_required_field__applies_to
+msgid "Type of contact this rule applies to."
+msgstr "Het type contact waarvoor deze regel geldt."
+
+#. module: partner_required_fields
+#: model:res.groups,comment:partner_required_fields.group_partner_required_bypass
+msgid ""
+"Users in this group are exempt from the server-side required-field check "
+"(e.g. for imports and data migrations)."
+msgstr ""
+"Gebruikers in deze groep worden niet gecontroleerd op verplichte velden bij "
+"opslaan (bijv. bij imports en datamigraties)."
+
+#. module: partner_required_fields
+#: model:ir.model.fields,help:partner_required_fields.field_partner_required_field__on_form_view
+msgid ""
+"Whether the field is present on the contact form. If not, users cannot fill"
+" it in from the form."
+msgstr ""
+"Geeft aan of het veld op het contactformulier staat. Zo niet, dan kunnen "
+"gebruikers het niet via het formulier invullen."
