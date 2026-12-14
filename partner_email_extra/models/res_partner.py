@@ -5,15 +5,16 @@ from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools import email_normalize
 
-# Herinneringsemail: scheiden door ";" of "," (met of zonder spaties/enters).
+# Reminder email: addresses separated by ";" or "," (with or without
+# spaces/newlines).
 EXTRA_SEPARATOR_RE = re.compile(r"[;,\s]+")
 EXTRA_DISPLAY_SEPARATOR = "; "
 
-# Standaard e-mailveld: alleen splitsen op ";" of ",". Geen splitsing op
-# spaties, zodat notaties als "Jan Jansen <jan@x.nl>" heel blijven.
+# Standard email field: only split on ";" or ",". No splitting on spaces,
+# so notations like "John Doe <john@example.com>" stay intact.
 EMAIL_SEPARATOR_RE = re.compile(r"[;,]")
-# Odoo splitst meerdere adressen in het e-mailveld op komma's bij het
-# versturen van mail; daarom slaan we ze op met een komma.
+# Odoo splits multiple addresses in the email field on commas when sending
+# mail, so they are stored comma-separated.
 EMAIL_DISPLAY_SEPARATOR = ", "
 
 
@@ -21,27 +22,27 @@ class ResPartner(models.Model):
     _inherit = "res.partner"
 
     email_extra = fields.Char(
-        string="Herinneringsemail",
-        help="E-mailadressen voor herinneringen, gescheiden door ; of ,\n"
-        "Bijvoorbeeld: xyz@xyz.com; zyx@zyx.com",
+        string="Reminder Email",
+        help="Email addresses for reminders, separated by ; or ,\n"
+        "For example: xyz@xyz.com; zyx@zyx.com",
     )
 
     # ------------------------------------------------------------------
-    # Herinneringsemail (email_extra)
+    # Reminder email (email_extra)
     # ------------------------------------------------------------------
     @api.model
     def _split_email_extra(self, value):
-        """Splitst een tekst op ; , of witruimte en geeft de losse delen terug."""
+        """Split a text on ; , or whitespace and return the separate parts."""
         if not value:
             return []
         return [part for part in EXTRA_SEPARATOR_RE.split(value) if part]
 
     @api.model
     def _clean_email_extra(self, value):
-        """Normaliseert de invoer naar 'a@x.nl; b@y.nl' zonder dubbele adressen.
+        """Normalize the input to 'a@x.com; b@y.com' without duplicates.
 
-        Ongeldige adressen blijven ongewijzigd staan, zodat de constraint
-        er een duidelijke foutmelding over kan geven.
+        Invalid addresses are kept as they are, so the constraint can raise
+        a clear error message about them.
         """
         if not value:
             return False
@@ -56,27 +57,27 @@ class ResPartner(models.Model):
         return EXTRA_DISPLAY_SEPARATOR.join(result) or False
 
     def _get_email_extra_list(self):
-        """Lijst met geldige herinneringsadressen van dit contact."""
+        """Return the list of valid reminder email addresses of this contact."""
         self.ensure_one()
         emails = (email_normalize(e) for e in self._split_email_extra(self.email_extra))
         return [e for e in emails if e]
 
     # ------------------------------------------------------------------
-    # Standaard e-mailveld (email)
+    # Standard email field (email)
     # ------------------------------------------------------------------
     @api.model
     def _split_email_multi(self, value):
-        """Splitst het standaard e-mailveld op ; of , en geeft de delen terug."""
+        """Split the standard email field on ; or , and return the parts."""
         if not value or not isinstance(value, str):
             return []
         return [part.strip() for part in EMAIL_SEPARATOR_RE.split(value) if part.strip()]
 
     @api.model
     def _clean_email_multi(self, value):
-        """Maakt van 'a@x.nl; b@y.nl' of 'a@x.nl,b@y.nl' -> 'a@x.nl, b@y.nl'.
+        """Turn 'a@x.com; b@y.com' or 'a@x.com,b@y.com' into 'a@x.com, b@y.com'.
 
-        Alleen als er een scheidingsteken in staat; een enkel adres laten we
-        precies zoals Odoo het aanlevert.
+        Only when the value contains a separator; a single address is kept
+        exactly as Odoo provides it.
         """
         if not value or not isinstance(value, str) or not EMAIL_SEPARATOR_RE.search(value):
             return value
@@ -130,10 +131,10 @@ class ResPartner(models.Model):
 
     @api.constrains("email")
     def _check_email_multi(self):
-        """Alleen controleren als er meerdere adressen in staan.
+        """Only validate when the field holds multiple addresses.
 
-        Een enkel adres laten we zoals standaard Odoo (geen controle), zodat
-        bestaande processen (website, inkomende mail, imports) niet breken.
+        A single address is left as in standard Odoo (no validation), so
+        existing flows (website, incoming mail, imports) keep working.
         """
         for partner in self:
             parts = self._split_email_multi(partner.email)

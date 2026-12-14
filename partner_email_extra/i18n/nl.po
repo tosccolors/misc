@@ -20,6 +20,22 @@ msgid "Contact"
 msgstr "Contact"
 
 #. module: partner_email_extra
+#: model:ir.model.fields,field_description:partner_email_extra.field_res_partner__email_extra
+#: model:ir.model.fields,field_description:partner_email_extra.field_res_users__email_extra
+msgid "Reminder Email"
+msgstr "Herinneringsemail"
+
+#. module: partner_email_extra
+#: model:ir.model.fields,help:partner_email_extra.field_res_partner__email_extra
+#: model:ir.model.fields,help:partner_email_extra.field_res_users__email_extra
+msgid ""
+"Email addresses for reminders, separated by ; or ,\n"
+"For example: xyz@xyz.com; zyx@zyx.com"
+msgstr ""
+"E-mailadressen voor herinneringen, gescheiden door ; of ,\n"
+"Bijvoorbeeld: xyz@xyz.com; zyx@zyx.com"
+
+#. module: partner_email_extra
 #. odoo-python
 #: code:addons/partner_email_extra/models/res_partner.py:0
 #, python-format

@@ -6,7 +6,7 @@
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
-            <!-- Eerste 'email'-veld = het hoofdveld van het contact -->
+            <!-- First 'email' field = the main email field of the contact -->
             <field name="email" position="after">
                 <field name="email_extra"
                        placeholder="xyz@xyz.com; zyx@zyx.com"/>

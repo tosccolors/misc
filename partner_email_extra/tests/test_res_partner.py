@@ -4,7 +4,7 @@ from odoo.tests.common import TransactionCase
 
 
 class TestPartnerEmailExtra(TransactionCase):
-    # Herinneringsemail (email_extra)
+    # Reminder email (email_extra)
     def test_extra_normalize_on_create(self):
         partner = self.env["res.partner"].create(
             {"name": "Test", "email_extra": " XYZ@xyz.com ;zyx@zyx.com,, xyz@xyz.com "}
@@ -27,15 +27,15 @@ class TestPartnerEmailExtra(TransactionCase):
     def test_extra_invalid_address(self):
         with self.assertRaises(ValidationError):
             self.env["res.partner"].create(
-                {"name": "Test", "email_extra": "goed@voorbeeld.nl; geen-adres"}
+                {"name": "Test", "email_extra": "valid@example.com; not-an-address"}
             )
 
-    # Standaard e-mailveld (email)
+    # Standard email field (email)
     def test_email_single_untouched(self):
         partner = self.env["res.partner"].create(
-            {"name": "Test", "email": "Jan Jansen <jan@voorbeeld.nl>"}
+            {"name": "Test", "email": "John Doe <john@example.com>"}
         )
-        self.assertEqual(partner.email, "Jan Jansen <jan@voorbeeld.nl>")
+        self.assertEqual(partner.email, "John Doe <john@example.com>")
 
     def test_email_semicolon_to_comma(self):
         partner = self.env["res.partner"].create(
@@ -51,5 +51,5 @@ class TestPartnerEmailExtra(TransactionCase):
     def test_email_multi_invalid(self):
         with self.assertRaises(ValidationError):
             self.env["res.partner"].create(
-                {"name": "Test", "email": "a@a.nl; geen-adres"}
+                {"name": "Test", "email": "a@a.nl; not-an-address"}
             )
