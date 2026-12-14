@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="partner_required_field_view_tree" model="ir.ui.view">
+        <field name="name">partner.required.field.tree</field>
+        <field name="model">partner.required.field</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" decoration-muted="not active" decoration-warning="not on_form_view">
+                <field name="sequence" widget="handle"/>
+                <field name="applies_to" optional="hide"/>
+                <field name="field_id" options="{'no_create': True, 'no_open': True}"/>
+                <field name="field_name" optional="show"/>
+                <field name="field_type" optional="hide"/>
+                <field name="include_child_contacts"/>
+                <field name="enforce_server_side"/>
+                <field name="message" optional="show"/>
+                <field name="on_form_view" widget="boolean" optional="show"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="partner_required_field_view_search" model="ir.ui.view">
+        <field name="name">partner.required.field.search</field>
+        <field name="model">partner.required.field</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="field_id"/>
+                <filter string="Individuals" name="person" domain="[('applies_to', '=', 'person')]"/>
+                <filter string="Companies" name="company" domain="[('applies_to', '=', 'company')]"/>
+                <separator/>
+                <filter string="Enforced Everywhere" name="server_side" domain="[('enforce_server_side', '=', True)]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Contact Type" name="group_applies_to" context="{'group_by': 'applies_to'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_partner_required_field_person" model="ir.actions.act_window">
+        <field name="name">Required Fields: Individuals</field>
+        <field name="res_model">partner.required.field</field>
+        <field name="view_mode">tree</field>
+        <field name="domain">[('applies_to', '=', 'person')]</field>
+        <field name="context">{'default_applies_to': 'person'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a field that is required for individuals</p>
+            <p>Fields listed here must be filled in on contacts of type "Individual".</p>
+        </field>
+    </record>
+
+    <record id="action_partner_required_field_company" model="ir.actions.act_window">
+        <field name="name">Required Fields: Companies</field>
+        <field name="res_model">partner.required.field</field>
+        <field name="view_mode">tree</field>
+        <field name="domain">[('applies_to', '=', 'company')]</field>
+        <field name="context">{'default_applies_to': 'company'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a field that is required for companies</p>
+            <p>Fields listed here must be filled in on contacts of type "Company".</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_partner_required_fields"
+              name="Required Fields"
+              parent="contacts.res_partner_menu_config"
+              sequence="50"
+              groups="group_partner_required_manager"/>
+    <menuitem id="menu_partner_required_field_person"
+              action="action_partner_required_field_person"
+              parent="menu_partner_required_fields"
+              sequence="10"/>
+    <menuitem id="menu_partner_required_field_company"
+              action="action_partner_required_field_company"
+              parent="menu_partner_required_fields"
+              sequence="20"/>
+</odoo>
