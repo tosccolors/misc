@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_partner_form_email_extra" model="ir.ui.view">
+        <field name="name">res.partner.form.email_extra</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Before 'website' = own line directly below the email field -->
+            <field name="website" position="before">
+                <field name="email_extra" placeholder="xyz@xyz.com; zyx@zyx.com"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>
