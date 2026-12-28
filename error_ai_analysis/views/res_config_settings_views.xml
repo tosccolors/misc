@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.error.ai.analysis</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='integration']" position="after">
+                <h2>AI error analysis</h2>
+                <div class="row mt16 o_settings_container" name="error_ai_analysis">
+                    <div class="col-12 col-lg-6 o_setting_box" id="error_ai_claude">
+                        <div class="o_setting_left_pane"/>
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Claude</span>
+                            <div class="text-muted">The analysis button appears in error dialogs once an API key is set. The error, traceback, screen and related source code are sent to Anthropic.</div>
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="error_ai_api_key" class="col-4 o_light_label"/>
+                                    <field name="error_ai_api_key" password="True" class="col-8"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="error_ai_model" class="col-4 o_light_label"/>
+                                    <field name="error_ai_model" class="col-8"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="error_ai_support">
+                        <div class="o_setting_left_pane"/>
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Support</span>
+                            <div class="text-muted">Shown when users need help to solve an error.</div>
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="error_ai_support_email" class="col-4 o_light_label"/>
+                                    <field name="error_ai_support_email" class="col-8"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="error_ai_support_phone" class="col-4 o_light_label"/>
+                                    <field name="error_ai_support_phone" class="col-8"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="error_ai_support_url" class="col-4 o_light_label"/>
+                                    <field name="error_ai_support_url" placeholder="https://" class="col-8"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
